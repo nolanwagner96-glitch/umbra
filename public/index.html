@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbra for Windows</title>
+<meta name="description" content="Makes turning your PC on and off look good. Also a glass taskbar, widgets, and an elf. Free for Windows 10 and 11.">
+<meta property="og:title" content="Umbra for Windows">
+<meta property="og:description" content="Makes turning your PC on and off look good. Also a glass taskbar, widgets, and an elf. Free for Windows 10 and 11.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="hero">
+<canvas id="hero" aria-hidden="true"></canvas>
+<div class="page"><nav class="nav" aria-label="Main">
+<a class="home" href="./"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M0-40a40 40 0 1 1 0 80 40 40 0 0 1 0-80ZM-4.6-28a32.6 32.6 0 1 0 0 65.2 32.6 32.6 0 0 0 0-65.2Z"/></svg><span>Umbra</span></a>
+<a href="features.html">What's in it</a>
+<a href="download.html">Download</a>
+<a href="help.html">Help</a>
+</nav></div>
+<h1>Umbra</h1>
+<div class="say">
+<p>Makes turning your PC on and off look as good as the rest of your setup.</p>
+<a class="btn" href="download.html">Get it for Windows</a>
+<span class="after">Free, 26 MB</span>
+</div>
+</div>
+
+<main class="page">
+<section id="demo">
+<div class="text">
+<h2>Go on, turn it off</h2>
+<p>This isn't a video. It's the same animation code that's in the app, running on this page.</p>
+</div>
+<div class="screen" id="screen">
+<canvas id="stage" aria-hidden="true"></canvas>
+<button class="barpower" id="barpower" aria-label="Power button on the taskbar"></button>
+<div class="ask" id="ui" inert>
+<div class="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width=".35"/><circle id="sec" cx="50" cy="50" r="50" fill="none" stroke="#fff" stroke-width=".75" stroke-linecap="round" pathLength="60" stroke-dasharray="0 60" transform="rotate(-90 50 50)"/></svg><div class="wide"><span id="time"></span><small id="day"></small></div></div>
+<div class="question wide" id="q"></div>
+<div class="answers"><button id="yes">Turn off</button><button id="no">Stay</button></div>
+</div>
+<div class="readout" id="con"></div>
+<div class="line wide" id="word"></div>
+<div class="start" id="start"><button class="btn" id="go">Press power</button></div>
+</div>
+<div class="styles" id="picks" role="group" aria-label="Animation style"></div>
+<p class="status" id="live" role="status"></p>
+</section>
+
+<section class="block beside">
+<figure><img src="img/elf.webp" width="864" height="392" alt="A small elf shoveling snow off a glass taskbar next to a Christmas tree"><figcaption>He shows up when the snow gets deep enough.</figcaption></figure>
+<div class="text">
+<h2>It started with an elf</h2>
+<p>Umbra began as a Christmas app. I wanted snow to pile up on my taskbar, and a little guy to come out and shovel it off.</p>
+<p>Then I saw a clip of someone making their log out screen way too cool, and I got carried away. The elf is still in there.</p>
+</div>
+</section>
+
+<section class="block">
+<div class="text">
+<h2>The taskbar got replaced too</h2>
+<p>It's actual glass, so it bends whatever wallpaper is behind it. Your music, your PC's temps, the weather and the time all live on it. If you want it out of the way, it slides down until your mouse touches the bottom of the screen.</p>
+</div>
+<figure class="scroll" tabindex="0"><img src="img/bar.webp" width="2139" height="142" alt="Glass taskbar with app icons, a playing song, CPU and GPU load, weather, clock, search and power"></figure>
+<p style="margin-top:26px"><a href="features.html">See everything else it does</a></p>
+</section>
+
+<section class="block last">
+<div class="text">
+<h2>Want it?</h2>
+<p>It's free and there's no account. It's also new, so if something breaks, <a href="https://discord.gg/7un2n2fQE5">tell me on Discord</a> and I'll look at it.</p>
+<p><a class="btn" href="download.html">Get it for Windows</a></p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="page">
+<span>Umbra is made by Nolan Devs. Not a Microsoft thing.</span>
+<a href="https://nolandev.store">My other stuff</a>
+<a href="https://discord.gg/7un2n2fQE5">Discord</a>
+<a href="https://www.tiktok.com/@nolan.dev.mc">TikTok</a>
+</div>
+</footer>
+<script src="umbra.js"></script>
+</body>
+</html>
