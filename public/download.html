@@ -24,12 +24,21 @@
 <div class="text">
 <h1>Download</h1>
 <p>Windows 10 or 11, 64-bit. You don't need to install anything else first.</p>
-<p><a class="btn" href="Umbra.zip" download>Download Umbra.zip</a></p>
+<p><a class="btn" id="zip" href="Umbra.zip" download>Download Umbra.zip</a></p>
 <p class="after">Version 2.1, 26 MB</p>
 <p class="phone">Looks like you're on a phone. Send this page to your PC and grab it there.</p>
 </div>
 
+<h2 class="how" id="steps" tabindex="-1">How to install it</h2>
+<p class="going" id="going" role="status" hidden>Your download is starting. If nothing happens, <a href="Umbra.zip" download>click here</a>.</p>
 <ol class="steps">
+<li><h3>Unblock it</h3><p>Do this before you unzip it. Right-click <strong>Umbra.zip</strong>, click <strong>Show more options</strong>, then <strong>Properties</strong>. At the bottom, tick <strong>Unblock</strong> and click <strong>OK</strong>.</p>
+<p>Don't worry, you can trust it. Windows does this to files you download, and Umbra is new and isn't signed. If you don't see Unblock, you don't need it, so skip to the next step.</p>
+<div class="shots">
+<figure><img src="img/unblock-1.webp" width="746" height="1020" alt="The right-click menu with the mouse on Show more options"><figcaption>Show more options. On Windows 10 you can skip this one.</figcaption></figure>
+<figure><img src="img/unblock-2.webp" width="644" height="434" alt="The bottom of the longer menu with the mouse on Properties"><figcaption>Properties, right at the bottom.</figcaption></figure>
+<figure><img src="img/unblock-3.webp" width="798" height="1016" alt="The Umbra.zip Properties window with the mouse on the Unblock box"><figcaption>Tick Unblock, then OK.</figcaption></figure>
+</div></li>
 <li><h3>Unzip it</h3><p>Right-click <strong>Umbra.zip</strong>, pick <strong>Extract All</strong>, and put the folder somewhere you won't move it. Documents works.</p></li>
 <li><h3>Open Umbra.exe</h3><p>It's in the folder you just unzipped, with the ring icon.</p></li>
 <li><h3>Windows will probably complain</h3><p>You might get a blue box saying "Windows protected your PC". Windows does that when an app isn't signed, and signing costs money I haven't spent. If you got it from this page and you're okay with that, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
@@ -49,5 +58,15 @@
 <a href="https://www.tiktok.com/@nolan.dev.mc">TikTok</a>
 </div>
 </footer>
+<script>
+const zip=document.getElementById("zip"),going=document.getElementById("going"),steps=document.getElementById("steps");
+function show(){going.hidden=false;steps.scrollIntoView();steps.focus({preventScroll:true})}
+zip.addEventListener("click",()=>setTimeout(show,150));
+if(location.hash==="#get"){
+  history.replaceState(null,"",location.pathname);
+  const phone=matchMedia("(hover:none) and (max-width:820px)").matches;
+  if(!phone)addEventListener("load",()=>zip.click());
+}
+</script>
 </body>
 </html>
