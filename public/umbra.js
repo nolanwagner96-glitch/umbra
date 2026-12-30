@@ -181,17 +181,10 @@ function exitState(s,k,t,e){
   if(k==="eclipse"){s.P=ramp(t,[0,0],[1.35,.56],[2.3,.66],[e-.1,1]);return line(t,1.1,1.6)*(1-line(t,e-.8,e-.2))}
   return line(t,go-.1,go+.4)*(1-line(t,e-.6,e-.1))}
 
-(()=>{let r;try{r=new Reel($("hero"))}catch(e){$("hero").style.background="#000 url(img/share.jpg) center 20%/cover";return}
-  let seen=true,t0=performance.now();
-  new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was)requestAnimationFrame(f)}).observe($("hero"));
-  const f=n=>{const t=calm?9:(n-t0)/1000;r.size(1700);r.draw({raw:1,style:1,T:t,P:ramp(t,[.2,1],[2.2,.58])});if(seen&&!calm)requestAnimationFrame(f)};
-  requestAnimationFrame(f);if(calm)addEventListener("resize",()=>requestAnimationFrame(f));
-})();
-
 (()=>{
   const names={singularity:"Singularity",eclipse:"Eclipse",blades:"Blades",beam:"Beam",console:"Console"};
   const ui=$("ui"),word=$("word"),con=$("con"),live=$("live"),scr=$("screen");let style="singularity",mode="idle",t=0,a=0,want=0,last=0,clk=0,running=false,seen=true,reel=null,aim=[0,0],m=[0,0];
-  for(const k in names){const b=document.createElement("button");b.textContent=names[k];b.setAttribute("aria-pressed",k===style);b.onclick=()=>{style=k;[...$("picks").children].forEach(x=>x.setAttribute("aria-pressed",x===b));if(mode==="idle"||mode==="ask")ask()};$("picks").append(b)}
+  for(const k in names){const b=document.createElement("button");b.innerHTML=`<img src="img/boot-${k}.webp" width="560" height="315" alt=""><span>${names[k]}</span>`;b.setAttribute("aria-pressed",k===style);b.onclick=()=>{style=k;[...$("picks").children].forEach(x=>x.setAttribute("aria-pressed",x===b));if(mode==="idle"||mode==="ask")ask()};$("picks").append(b)}
   const rows=[["Processor","Yours goes here"],["Graphics","Yours goes here"],["Memory","Yours goes here"],["System","Windows 11"]];
   con.innerHTML="<b>YOUR-PC</b>"+rows.map(r=>`<div><span>${r[0]}</span>${r[1]}</div>`).join("");
   try{reel=new Reel($("stage"),true)}catch(e){
@@ -217,7 +210,7 @@ function exitState(s,k,t,e){
     if(mode==="ask"){a=Math.max(0,Math.min(1,a+(want?1:-1.6)*d/1.5));Object.assign(s,{A:a,bloom:.35*ease(a),vig:ease(a)});clock();ui.style.opacity=ease((a-.5)/.5);if(!a&&!want){mode="idle";$("start").style.opacity=1;$("start").style.pointerEvents="";$("start").inert=false}}
     else if(mode==="exit"){const e=EXIT[style];w=ease(exitState(s,style,t,e));ui.style.opacity=1-line(t,0,.28);say(night()?"Good night":"See you later",w,style);if(t>e){mode="dark";t=0;live.textContent="On a real PC this is where Windows shuts down. Here it just starts back up."}}
     else if(mode==="dark"){Object.assign(s,{raw:1,style:2,P:1});if(t>1)boot()}
-    else if(mode==="boot"){const e=BOOT[style];w=ease(bootState(s,style,t,e));if(style==="console"){c=1-line(t,e-.85,e-.65);[...con.querySelectorAll("div")].forEach((x,i)=>x.style.opacity=line(t,.3+i*.6,.6+i*.6));w=0}say("Welcome back",w,style);if(t>e){mode="idle";$("start").style.opacity=1;$("start").style.pointerEvents="";$("start").inert=false;$("go").textContent="Again";live.textContent="That's it. Try a different one."}}
+    else if(mode==="boot"){const e=BOOT[style];w=ease(bootState(s,style,t,e));if(style==="console"){c=1-line(t,e-.85,e-.65);[...con.querySelectorAll("div")].forEach((x,i)=>x.style.opacity=line(t,.3+i*.6,.6+i*.6));w=0}say("Welcome back",w,style);if(t>e){mode="idle";$("start").style.opacity=1;$("start").style.pointerEvents="";$("start").inert=false;$("go").textContent="Again";live.textContent="That's it. Try another one."}}
     con.style.opacity=c;ui.classList.toggle("on",mode==="ask"&&want===1&&a>.4);reel.size(1600);
     if(mode==="idle")frame0();else reel.draw(s,innerWidth<820?200:320);
     if(mode!=="idle"&&seen)requestAnimationFrame(tick);else running=false}

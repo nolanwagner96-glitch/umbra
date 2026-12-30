@@ -7,7 +7,7 @@
 <meta name="description" content="Download Umbra for Windows 10 and 11, with the steps to get it running.">
 <meta property="og:title" content="Download Umbra">
 <meta property="og:description" content="Download Umbra for Windows 10 and 11, with the steps to get it running.">
-<meta property="og:image" content="img/share.jpg">
+<meta property="og:image" content="https://umbradesktop.org/img/share.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="site.css">
@@ -20,7 +20,8 @@
 <a href="help.html">Help</a>
 </nav></header>
 <main class="page last">
-<section style="padding-top:50px">
+<section class="get">
+<div class="ring" aria-hidden="true"></div>
 <div class="text">
 <h1>Download</h1>
 <p>Windows 10 or 11, 64-bit. You don't need to install anything else first.</p>
@@ -29,6 +30,8 @@
 <p class="phone">Looks like you're on a phone. Send this page to your PC and grab it there.</p>
 </div>
 
+</section>
+<section>
 <h2 class="how" id="steps" tabindex="-1">How to install it</h2>
 <p class="going" id="going" role="status" hidden>Your download is starting. If nothing happens, <a href="Umbra.zip" download>click here</a>.</p>
 <ol class="steps">
@@ -58,6 +61,7 @@
 <a href="https://www.tiktok.com/@nolan.dev.mc">TikTok</a>
 </div>
 </footer>
+<script src="dots.js"></script>
 <script>
 const zip=document.getElementById("zip"),going=document.getElementById("going"),steps=document.getElementById("steps");
 function show(){going.hidden=false;steps.scrollIntoView();steps.focus({preventScroll:true})}
